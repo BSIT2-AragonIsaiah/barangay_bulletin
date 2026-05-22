@@ -1,4 +1,31 @@
 import 'package:flutter/material.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+
+import 'constants/app_strings.dart';
+
+import 'models/announcement.dart';
+import 'models/issue_report.dart';
+
+import 'screens/announcements/announcements_list_screen.dart';
+import 'screens/reports/reports_list_screen.dart';
+import 'screens/archive/archive_screen.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Hive.initFlutter();
+
+  Hive.registerAdapter(AnnouncementAdapter());
+  Hive.registerAdapter(IssueReportAdapter());
+
+  await Hive.openBox<Announcement>('announcements');
+  await Hive.openBox<IssueReport>('issue_reports');
+
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
