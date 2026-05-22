@@ -95,7 +95,9 @@ class _AnnouncementFormScreenState
                     child: Text('Info'),
                   ),
                   DropdownMenuItem(
-                    value: 'Event',                  ),
+                    value: 'Event',                  
+                    child: Text('Event'),
+                  ),
                   DropdownMenuItem(
                     value: 'Emergency',
                     child: Text('Emergency'),
