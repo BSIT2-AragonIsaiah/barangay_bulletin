@@ -1,73 +1,56 @@
 import 'package:flutter/material.dart';
+import 'package:hive/hive.dart';
+import 'package:uuid/uuid.dart';
 
-          Expanded(
-            child: announcements.isEmpty
-                ? const Center(
-                    child: Text('No announcements available'),
-                  )
-                : ListView.builder(
-                    itemCount: announcements.length,
-                    itemBuilder: (context, index) {
-                      final announcement = announcements[index];
+import '../../models/announcement.dart';
+import 'announcement_detail_screen.dart';
+import 'announcement_form_screen.dart';
 
-                      return ListTile(
-                        leading: announcement.isPinned
-                            ? const Icon(Icons.push_pin)
-                            : null,
-                        title: Text(announcement.title),
-                        subtitle: Text(announcement.category),
-                        onTap: () async {
-                          await Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) =>
-                                  AnnouncementDetailScreen(
-                                announcement: announcement,
-                              ),
-                            ),
-                          );
+class AnnouncementsListScreen extends StatefulWidget {
+  const AnnouncementsListScreen({super.key});
 
-                          setState(() {});
-                        },
-                      );
-                    },
-                  ),
-          ),
-        ],
-      ),
+  @override
+  State<AnnouncementsListScreen> createState() =>
+      _AnnouncementsListScreenState();
+}
 
-      floatingActionButton: FloatingActionButton(
-        onPressed: () async {
-          final result = await Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (_) =>
-                  const AnnouncementFormScreen(),
-            ),
-          );
+class _AnnouncementsListScreenState
+    extends State<AnnouncementsListScreen> {
 
-          if (result != null) {
-            box.put(result.id, result);
-            setState(() {});
-          }
-        },
-        child: const Icon(Icons.add),
-      ),
-    );
+  final box = Hive.box<Announcement>('announcements');
+
+  String selectedCategory = 'All';
+
+  List<Announcement> getAnnouncements() {
+    List<Announcement> announcements =
+        box.values.where((a) => !a.isDeleted).toList();
+
+    if (selectedCategory != 'All') {
+      announcements = announcements
+          .where((a) => a.category == selectedCategory)
+          .toList();
+    }
+
+    announcements.sort((a, b) {
+      if (a.isPinned && !b.isPinned) {
+        return -1;
+      }
+
+      if (!a.isPinned && b.isPinned) {
+        return 1;
+      }
+
+      return b.datePosted.compareTo(a.datePosted);
+    });
+
+    return announcements;
   }
 
-  Widget buildChip(String label) {
-    return Padding(
-      padding: const EdgeInsets.all(4),
-      child: ChoiceChip(
-        label: Text(label),
-        selected: selectedCategory == label,
-        onSelected: (_) {
-          setState(() {
-            selectedCategory = label;
-          });
-        },
-      ),
-    );
-  }
+  @override
+  Widget build(BuildContext context) {
+    final announcements = getAnnouncements();
+
+    return Scaffold(
+      body: Column(
+        children: [
 }
