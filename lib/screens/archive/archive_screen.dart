@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:hive/hive.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 
 import '../../models/announcement.dart';
 import '../../models/issue_report.dart';
@@ -42,8 +42,14 @@ class _ArchiveScreenState
 
     return Scaffold(
 
-      body: ListView(
+    body: ValueListenableBuilder(
 
+      valueListenable:
+          announcementBox.listenable(),
+
+      builder: (context, box, _) {
+
+        return ListView(
         children: [
 
           // ANNOUNCEMENTS
@@ -248,7 +254,9 @@ class _ArchiveScreenState
             },
           ),
         ],
-      ),
-    );
+      );
+    },
+  ),
+);
   }
 }

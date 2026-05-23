@@ -233,7 +233,7 @@ class _ReportsListScreenState
 
       floatingActionButton:
           FloatingActionButton(
-
+            heroTag: 'reports_fab',
         child:
             const Icon(Icons.add),
 

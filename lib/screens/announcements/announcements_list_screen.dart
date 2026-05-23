@@ -101,6 +101,7 @@ class _AnnouncementsListScreenState
       ),
 
       floatingActionButton: FloatingActionButton(
+        heroTag: 'announcements_fab',
         onPressed: () async {
           final result = await Navigator.push(
             context,

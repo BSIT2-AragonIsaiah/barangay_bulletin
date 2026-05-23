@@ -47,10 +47,10 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int currentIndex = 0;
 
-  final List<Widget> screens = const [
-    AnnouncementsListScreen(),
-    ReportsListScreen(),
-    ArchiveScreen(),
+  final List<Widget> screens = [
+    const AnnouncementsListScreen(),
+    const ReportsListScreen(),
+    const ArchiveScreen(),
   ];
 
   final List<String> titles = [
@@ -66,10 +66,7 @@ class _HomeScreenState extends State<HomeScreen> {
         title: Text(titles[currentIndex]),
       ),
 
-      body: IndexedStack(
-        index: currentIndex,
-        children: screens,
-      ),
+      body: screens[currentIndex],
 
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: currentIndex,
